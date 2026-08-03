@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Devocional · La excepción de Dios</title>
+    <!-- Fuente elegante y moderna -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Quicksand:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f9f6f0;
+            background-image: radial-gradient(circle at 10% 20%, rgba(235, 225, 210, 0.3) 0%, transparent 40%),
+                              radial-gradient(circle at 90% 80%, rgba(190, 170, 150, 0.15) 0%, transparent 50%);
+            font-family: 'Inter', sans-serif;
+            color: #2d2a24;
+            line-height: 1.6;
+            padding: 2rem 1rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .devotional-card {
+            max-width: 820px;
+            width: 100%;
+            background: rgba(255, 251, 245, 0.85);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border-radius: 48px 48px 40px 40px;
+            box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.2), 0 8px 24px -6px rgba(0, 0, 0, 0.08);
+            padding: 2.8rem 2.5rem;
+            border: 1px solid rgba(255, 240, 225, 0.6);
+            transition: all 0.2s ease;
+        }
+
+        @media (max-width: 600px) {
+            .devotional-card {
+                padding: 1.8rem 1.2rem;
+                border-radius: 32px 32px 28px 28px;
+            }
+        }
+
+        /* encabezado principal */
+        .header-icon {
+            font-size: 2.8rem;
+            color: #a67c5b;
+            margin-bottom: 0.25rem;
+            display: inline-block;
+            background: #ede7dd;
+            padding: 0.6rem 1.2rem;
+            border-radius: 60px;
+            box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.8);
+        }
+
+        h1 {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: 2.6rem;
+            letter-spacing: -0.02em;
+            color: #3f352b;
+            margin-top: 0.5rem;
+            margin-bottom: 0.2rem;
+            line-height: 1.2;
+        }
+
+        .subhead {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 400;
+            font-size: 1.2rem;
+            color: #6b5d4e;
+            border-left: 4px solid #b8977a;
+            padding-left: 1rem;
+            margin: 0.5rem 0 1.5rem 0;
+            font-style: italic;
+            background: linear-gradient(to right, #f3ede6, transparent);
+            border-radius: 0 12px 12px 0;
+        }
+
+        .verse-block {
+            background: #f2ebe2;
+            padding: 1.8rem 2rem;
+            border-radius: 32px;
+            margin: 1.8rem 0 2.2rem 0;
+            border-left: 6px solid #b48b6a;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            text-align: center;
+        }
+
+        .verse-block i {
+            color: #a67c5b;
+            margin-right: 6px;
+        }
+
+        .verse-block p {
+            font-size: 1.5rem;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            color: #3d3329;
+            margin-bottom: 0.2rem;
+        }
+
+        .verse-block .ref {
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            font-size: 1rem;
+            color: #7a6a5a;
+            letter-spacing: 0.3px;
+        }
+
+        h2 {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: #3f352b;
+            margin-top: 2.5rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            border-bottom: 2px dashed #dacfc2;
+            padding-bottom: 0.4rem;
+        }
+
+        h2 i {
+            color: #a67c5b;
+            font-size: 1.6rem;
+            width: 2rem;
+        }
+
+        h3 {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: #4f4236;
+            margin-top: 1.8rem;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h3 i {
+            color: #b48b6a;
+            font-size: 1.2rem;
+            width: 1.6rem;
+        }
+
+        .scripture {
+            background: #f4efe8;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            display: inline-block;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            color: #5e4d3b;
+            font-size: 0.95rem;
+            margin: 0.2rem 0 0.6rem 0;
+            border: 1px solid #e2d5c8;
+        }
+
+        .scripture i {
+            margin-right: 0.4rem;
+            color: #9b7b61;
+        }
+
+        .reflection {
+            background: #fcf9f5;
+            padding: 1.2rem 1.6rem;
+            border-radius: 24px;
+            margin: 1.2rem 0 1.2rem 0;
+            border: 1px solid #e7dbcf;
+            box-shadow: inset 0 1px 4px rgba(255, 245, 235, 0.8);
+            font-style: normal;
+        }
+
+        .reflection strong {
+            color: #7d5f47;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.3rem;
+            font-size: 1.05rem;
+        }
+
+        .reflection i {
+            color: #a67c5b;
+            margin-right: 6px;
+        }
+
+        .prayer {
+            background: #eae1d6;
+            padding: 1.8rem 2rem;
+            border-radius: 32px;
+            margin: 2.2rem 0 1.8rem 0;
+            border: 1px solid #d8c9ba;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+        }
+
+        .prayer h3 i {
+            color: #7d5f47;
+        }
+
+        .prayer p {
+            font-style: italic;
+            color: #2f2922;
+        }
+
+        .memory-verse {
+            background: #dacfc2;
+            padding: 1.2rem 1.8rem;
+            border-radius: 60px;
+            text-align: center;
+            margin: 1.8rem 0 2.2rem 0;
+            border: 1px solid #bfae9b;
+            box-shadow: 0 6px 12px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        .memory-verse p {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: #2f261e;
+        }
+
+        .memory-verse .ref {
+            font-weight: 400;
+            font-size: 1rem;
+            color: #5c4d3b;
+        }
+
+        .footer-signature {
+            margin-top: 2.8rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #e2d5c8;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.3rem;
+        }
+
+        .footer-signature .name {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #3f352b;
+        }
+
+        .footer-signature .title {
+            font-weight: 400;
+            color: #6b5d4e;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+        }
+
+        .footer-signature .title i {
+            color: #a67c5b;
+            margin: 0 2px;
+        }
+
+        .badge-emoji {
+            background: #f2ede6;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-top: 0.2rem;
+            border: 1px solid #dacfc2;
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.1rem;
+            }
+            .verse-block p {
+                font-size: 1.2rem;
+            }
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* efecto sutil de separación */
+        .divider-light {
+            width: 60px;
+            height: 3px;
+            background: #dacfc2;
+            margin: 0.8rem 0 1.2rem 0;
+            border-radius: 6px;
+        }
+
+        .list-inline {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.5rem;
+            margin: 0.2rem 0 0.8rem 0;
+        }
+
+        .list-inline span {
+            background: #ede7dd;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            color: #5d4c3b;
+        }
+    </style>
+</head>
+<body>
+
+<div class="devotional-card">
+
+    <!-- Encabezado -->
+    <span class="header-icon"><i class="fas fa-bible"></i></span>
+    <h1>📖 Devocional: La excepción que solo Dios puede hacer</h1>
+    <div class="subhead">
+        ✨ Cuando la gracia de Dios interviene donde la justicia humana solo ve un final.
+    </div>
+
+    <!-- Versículo destacado -->
+    <div class="verse-block">
+        <p><i class="fas fa-quote-left"></i> Porque para Dios no hay nada imposible.</p>
+        <span class="ref">— Lucas 1:37</span>
+    </div>
+
+    <!-- Introducción -->
+    <h2><i class="fas fa-seedling"></i> Introducción</h2>
+    <p>Vivimos en un mundo gobernado por reglas, leyes y consecuencias. Sembramos y cosechamos (Gálatas 6:7), y muchas veces pensamos que ya no hay esperanza cuando enfrentamos las consecuencias de nuestros pecados o de nuestras circunstancias. Sin embargo, la Biblia nos muestra que existe una excepción que ningún ser humano puede producir: la intervención soberana de la gracia de Dios.</p>
+    <p style="margin-top: 0.6rem;">No porque Dios contradiga su carácter justo, sino porque, en Cristo, Él abrió un camino donde parecía no existir ninguno.</p>
+
+    <!-- ¿Qué es una excepción? -->
+    <h2><i class="fas fa-cross"></i> ¿Qué es una excepción según la Biblia?</h2>
+    <p>Una excepción no significa que Dios cambie sus principios o haga acepción de personas (Romanos 2:11). Significa que Él obra soberanamente conforme a su voluntad, manifestando su misericordia y su poder en situaciones donde humanamente todo parecía terminado.</p>
+    <div class="scripture"><i class="fas fa-feather-alt"></i> "Tendré misericordia del que yo tenga misericordia..." — Romanos 9:15</div>
+    <p>La mayor excepción de la historia fue que pecadores condenados fueron declarados justos por medio de Cristo.</p>
+
+    <!-- 1. Gracia -->
+    <h2><i class="fas fa-hand-holding-heart"></i> 1. La gracia es la gran excepción del Evangelio</h2>
+    <p>Todos merecíamos el juicio.</p>
+    <div class="scripture"><i class="fas fa-feather-alt"></i> "Por cuanto todos pecaron, y están destituidos de la gloria de Dios." — Romanos 3:23</div>
+    <p>Pero Dios hizo algo extraordinario.</p>
+    <div class="scripture"><i class="fas fa-feather-alt"></i> "Mas Dios muestra su amor para con nosotros, en que siendo aún pecadores, Cristo murió por nosotros." — Romanos 5:8</div>
+
+    <div class="reflection">
+        <strong><i class="fas fa-lightbulb"></i> Reflexión</strong>
+        <p>La salvación no es el resultado de una excepción a la justicia divina, sino del cumplimiento perfecto de esa justicia en Jesucristo. Él recibió el castigo que nosotros merecíamos.</p>
+    </div>
+
+    <!-- 2. Dios puede hacer excepción -->
+    <h2><i class="fas fa-water"></i> 2. Dios puede hacer una excepción donde los hombres ven imposibilidad</h2>
+    <p>El Mar Rojo no debía abrirse. El horno de fuego debía consumir. Lázaro debía permanecer muerto. Pero Dios intervino.</p>
+    <div class="scripture"><i class="fas fa-feather-alt"></i> "Yo soy la resurrección y la vida." — Juan 11:25</div>
+
+    <div class="reflection">
+        <strong><i class="fas fa-lightbulb"></i> Reflexión</strong>
+        <p>Cuando Dios decide actuar, ninguna circunstancia limita su poder. Lo imposible para nosotros sigue siendo posible para Él.</p>
+    </div>
+
+    <!-- 3. Santidad -->
+    <h2><i class="fas fa-fire"></i> 3. La excepción nunca contradice la santidad de Dios</h2>
+    <p>Muchas personas llaman "milagro" a aquello que simplemente desean. Sin embargo, Dios nunca hará una excepción que apruebe el pecado.</p>
+    <div class="scripture"><i class="fas fa-feather-alt"></i> "Sed santos, porque yo soy santo." — 1 Pedro 1:16</div>
+    <p>La gracia no elimina el llamado al arrepentimiento; lo hace posible.</p>
+
+    <div class="reflection">
+        <strong><i class="fas fa-lightbulb"></i> Reflexión</strong>
+        <p>No debemos pedir excepciones para justificar nuestra desobediencia, sino para que Dios transforme nuestro corazón conforme a su voluntad.</p>
+    </div>
+
+    <!-- 4. Cristo -->
+    <h2><i class="fas fa-crown"></i> 4. Cristo es la excepción que cambió nuestro destino eterno</h2>
+    <p>La humanidad estaba bajo condenación. Pero Cristo tomó nuestro lugar.</p>
+    <div class="scripture"><i class="fas fa-feather-alt"></i> "Al que no conoció pecado, por nosotros lo hizo pecado, para que nosotros fuésemos hechos justicia de Dios en él." — 2 Corintios 5:21</div>
+
+    <div class="reflection">
+        <strong><i class="fas fa-lightbulb"></i> Reflexión</strong>
+        <p>Donde debía haber condenación eterna, Dios ofreció reconciliación mediante su Hijo. Esa es la manifestación suprema de su gracia.</p>
+    </div>
+
+    <!-- Aplicación -->
+    <h2><i class="fas fa-arrow-right"></i> Aplicación</h2>
+    <p>Quizá hoy sientas que tu situación no tiene salida. Humanamente puede ser cierto, pero Dios sigue siendo el Dios que llama a la existencia las cosas que no son y da vida a lo que estaba muerto (Romanos 4:17).</p>
+    <p style="margin-top: 0.4rem;">Confía en Él, no para escapar de su voluntad, sino para experimentar su gracia, su poder y su fidelidad. La mayor excepción que Dios ha hecho no fue cambiar las reglas, sino entregar a su propio Hijo para salvar a quienes no podían salvarse por sí mismos.</p>
+
+    <!-- Oración -->
+    <div class="prayer">
+        <h3><i class="fas fa-praying-hands"></i> Oración</h3>
+        <p>Señor, gracias porque cuando mi pecado me condenaba, tu gracia me alcanzó por medio de Jesucristo. Ayúdame a confiar en tu soberanía y a no buscar excepciones que alimenten mi desobediencia, sino aquellas que glorifiquen tu nombre y manifiesten tu misericordia. Que mi esperanza siempre descanse en Cristo, la mayor demostración de tu amor y de tu justicia. Amén.</p>
+    </div>
+
+    <!-- Versículo para memorizar -->
+    <div class="memory-verse">
+        <p><i class="fas fa-book-open"></i> "Lo que es imposible para los hombres, es posible para Dios."</p>
+        <span class="ref">— Lucas 18:27</span>
+    </div>
+
+    <!-- Reflexión final -->
+    <h2><i class="fas fa-heart"></i> Reflexión final</h2>
+    <p>La verdadera excepción no consiste en que Dios ignore el pecado, sino en que, por amor, proveyó en Cristo el único camino para perdonar al pecador sin dejar de ser perfectamente justo. En la cruz se encontraron la justicia y la gracia, y allí comenzó nuestra esperanza.</p>
+
+    <!-- Firma -->
+    <div class="footer-signature">
+        <span class="name">Atte. ✍🏿👨🏿‍✈️ Pastor Romel Tenorio M.</span>
+        <span class="title">
+            <i class="fas fa-heart" style="color:#b48b6a;"></i> Líder del Ministerio Cristiano Internacional Policías 🚔 de Jesucristo Rey 🫂👑
+        </span>
+        <div class="badge-emoji">
+            <i class="fas fa-shield-alt"></i> Gracia · Verdad · Esperanza
+        </div>
+    </div>
+
+</div>
+<!-- fin devotional-card -->
+
+</body>
+</html>
